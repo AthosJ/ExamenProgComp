@@ -1,72 +1,131 @@
-# Getting Started with Create React App
+# Examen Final - Programación de Componentes (PROC0923_EX)
 
-EL PROYECTO USA Firebase v8 PARA FUNCIONAR
+Aplicación web y móvil híbrida desarrollada con **React**, **Bootstrap**, **Firebase** (Authentication, Firestore, Storage y Cloud Functions) y empaquetada para **Android** mediante **Apache Cordova** y **Gradle**.
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+## Enlaces del Proyecto
 
-## Available Scripts
+- **Repositorio GitHub:** [https://github.com/AthosJ/ExamenProgComp](https://github.com/AthosJ/ExamenProgComp)
+- **Despliegue Web (Netlify)**:https://programaciondecomponentes.netlify.app/
+- **Video de Presentación**:
 
-In the project directory, you can run:
+---
 
-### `npm start`
+## Estructura del Proyecto
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+```text
+taller2-react/
+├── public/
+│   └── index.html              # Plantilla HTML principal
+├── src/
+│   ├── App.js                  # Componente raíz, navegación y gestión de estado principal
+│   ├── index.js                # Punto de entrada de la aplicación React
+│   ├── firebase.js             # Configuración e inicialización de Firebase v8
+│   ├── CatalogoProductos.js    # Componente padre del listado de productos y carrito
+│   ├── ProductoItem.js         # Componente hijo para cada tarjeta de producto (props y eventos)
+│   └── RegistroCloud.js        # Formulario validado e integración con Auth, Storage y Firestore
+├── functions/                  # Cloud Functions de Firebase (opcional/servidor)
+├── package.json                # Dependencias y scripts de compilación
+└── README.md                   # Documentación del proyecto
+```
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+---
 
-### `npm test`
+## Tecnologías y Dependencias Utilizadas
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+- **React** (Componentes funcionales, Hooks `useState` / `useEffect`, comunicación Padre-Hijo mediante `props` y callbacks)
+- **Bootstrap 5** (Diseño responsivo y estilizado de interfaz)
+- **Simple React Validator** (`simple-react-validator` para validación de campos en tiempo real)
+- **Firebase (`firebase@8.10.1`)**:
+  - **Authentication:** Registro e inicio de sesión de usuarios con correo y contraseña.
+  - **Cloud Firestore:** Almacenamiento y consulta en tiempo real de registros.
+  - **Cloud Storage:** Carga de archivos/imágenes asociados a los registros.
+  - **Cloud Functions:** Lógica serverless complementaria.
+- **Apache Cordova / Android SDK / Gradle:** Empaquetado híbrido, generación de paquete de lanzamiento y firma digital (`app-firmada.apk`).
 
-### `npm run build`
+---
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Requisitos Previos
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+- **Node.js** (v16 o superior) y **npm**
+- **Cuenta y proyecto en Firebase** con Authentication, Firestore y Storage habilitados
+- Para compilación móvil Android:
+  - **Java JDK 17**
+  - **Android Studio / Android SDK** (`platform-tools`, `build-tools`, `cmdline-tools`)
+  - **Apache Cordova** (`npm install -g cordova`)
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+---
 
-### `npm run eject`
+## Instalación y Ejecución en Local (Web)
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+1. Clonar el repositorio:
+   ```bash
+   git clone https://github.com/AthosJ/ExamenProgComp.git
+   cd ExamenProgComp
+   ```
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+2. Instalar las dependencias del proyecto:
+   ```bash
+   npm install
+   ```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+3. Ejecutar el servidor de desarrollo:
+   ```bash
+   npm start
+   ```
+   La aplicación quedará disponible en `http://localhost:3000`.
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+4. Generar la compilación de producción:
+   ```bash
+   npm run build
+   ```
 
-## Learn More
+---
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+## Despliegue Web en Netlify
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+1. Conectar el repositorio `https://github.com/AthosJ/ExamenProgComp` en Netlify.
+2. Configurar los parámetros de compilación:
+   - **Build command:** `npm run build`
+   - **Publish directory:** `build`
+3. Ejecutar el despliegue continuo desde la rama `main`.
 
-### Code Splitting
+---
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+## Empaquetado y Firma de APK Android (Cordova)
 
-### Analyzing the Bundle Size
+1. Crear el proyecto Cordova y agregar la plataforma Android:
+   ```bash
+   cordova create examen-android cl.examen.taller2 ExamenProgComp
+   cd examen-android
+   cordova platform add android
+   ```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+2. Copiar la compilación `build/` de React dentro de `www/` ajustando las rutas relativas en `www/index.html`.
 
-### Making a Progressive Web App
+3. Compilar el paquete release con Gradle:
+   ```bash
+   ./platforms/android/gradlew.bat -p ./platforms/android assembleRelease
+   ```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+4. Generar el certificado y firmar el APK con `apksigner`:
+   ```bash
+   keytool -genkey -v -keystore examen-release.keystore -alias examen_key -keyalg RSA -keysize 2048 -validity 10000
+   apksigner sign --ks examen-release.keystore --ks-key-alias examen_key --out app-firmada.apk platforms/android/app/build/outputs/apk/release/app-release-unsigned.apk
+   ```
 
-### Advanced Configuration
+5. Instalar y probar en dispositivo o emulador Android:
+   ```bash
+   adb install -r app-firmada.apk
+   ```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+---
 
-### Deployment
+## Funcionalidades Implementadas
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+1. **Catálogo y Carrito de Compras (Ejercicio 1):**
+   - Renderizado dinámico de productos mediante componentes padre e hijo (`CatalogoProductos` y `ProductoItem`).
+   - Comunicación mediante `props` y funciones callback para agregar productos y calcular el total dinámicamente.
+2. **Formulario con Validación (Ejercicio 2):**
+   - Validación de campos obligatorios, formato de correo electrónico y reglas personalizadas usando `simple-react-validator`.
+3. **Integración con Firebase (Ejercicio 3):**
+   - Autenticación de usuarios, carga de archivos a Storage y persistencia/listado de datos en Firestore.
