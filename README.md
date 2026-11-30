@@ -6,7 +6,7 @@ Aplicación web y móvil híbrida desarrollada con **React**, **Bootstrap**, **F
 
 - **Repositorio GitHub:** [https://github.com/AthosJ/ExamenProgComp](https://github.com/AthosJ/ExamenProgComp)
 - **Despliegue Web (Netlify)**:https://programaciondecomponentes.netlify.app/
-- **Video de Presentación**:
+- **Video de Presentación**: https://youtu.be/trGvQJ104sc?si=EwUTSl4KJobvTC5v
 
 ---
 
